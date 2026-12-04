@@ -39,8 +39,9 @@ body {
 
 .native.form,
 .ui.form {
+  padding: 1em;
   margin: 0 auto;
-  /* padding: 0.5em; */
+  max-width: 768px;
 }
 
 .input-wrapper {

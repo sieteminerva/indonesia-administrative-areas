@@ -65,9 +65,11 @@ function createAppsScriptConfig() {
 function createPublicConfig() {
   return {
     plugins: [createInjectPlugin()],
+    // Keep source assets separate because this branch publishes the root public/ folder.
+    publicDir: "static",
     build: {
-      // Browser/demo output is isolated so it does not overwrite library artifacts.
-      outDir: "dist/public",
+      // GitHub Pages branch serves generated files directly from public/.
+      outDir: "public",
       emptyOutDir: true,
     },
   };
@@ -144,7 +146,7 @@ function createSelectedEntrySet(buildConfig) {
         return file.src;
       })
       .filter((src) => src?.endsWith(".js"))
-      .map((src) => resolve(process.cwd(), src))
+      .map((src) => resolve(process.cwd(), src)),
   );
 }
 

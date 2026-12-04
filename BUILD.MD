@@ -203,7 +203,6 @@ node include.postbuild.js
 - Reads `apps-script/.build-manifest.json`
 - Generates `apps-script/include.js`
 - Defines:
-
   - `include(filename)`
   - `includeBuildFiles(type = "library")`
 
@@ -230,7 +229,7 @@ vite build --mode public
 - Outputs to:
 
 ```txt
-dist/public/
+public/
 ```
 
 Useful for:
@@ -311,7 +310,7 @@ Example:
 | ---------------------- | -------------- |
 | `npm run build:lib`    | `dist/library` |
 | `npm run build:gas`    | `apps-script/` |
-| `npm run build:public` | `dist/public`  |
+| `npm run build:public` | `public`       |
 | `npm run build`        | All targets    |
 
 ---

@@ -67,6 +67,8 @@ function createPublicConfig() {
     plugins: [createInjectPlugin()],
     // Keep source assets separate because this branch publishes the root public/ folder.
     publicDir: "static",
+    // Relative URLs work both at the project Pages subpath and on a custom root domain.
+    base: "./",
     build: {
       // GitHub Pages branch serves generated files directly from public/.
       outDir: "public",

@@ -16,8 +16,8 @@ import {
 } from "./input-builder.native.js";
 
 // const DEPLOYMENT_ID = /** @type {any} */ (import.meta).env.VITE_DEPLOYMENT_ID;
-const DEPLOYMENT_ID = "AKfycbzdzw-gC7jnF3keqfJQOZn5Vvpc4GHxnVb_-Vr5OjSchdAB6TV60rnWAWhr2VAuUl0X_g";
-const API_URL = `https://script.google.com/macros/s/${DEPLOYMENT_ID}/exec`;
+const DEPLOYMENT_ID = "AKfycbxGMpMdv2dV2OdO0-01C1g1GSjaYfN76aPU_GkJ7-VZyxcbVILaNV-rxVl39TEHvEJO0Q";
+const API_URL = "https://script.google.com/macros/s/" + DEPLOYMENT_ID + "/exec";
 
 const SEMANTIC_CSS_ID = "semantic-ui-css";
 const SEMANTIC_JS_ID = "semantic-ui-js";
@@ -70,7 +70,7 @@ function createGeolocationInfoFieldset() {
       { name: "latitude", readonly: true },
       { name: "longitude", readonly: true },
     ],
-    "block"
+    "block",
   );
 
   fieldset.appendChild(group);
@@ -206,18 +206,18 @@ function registerDemoLogging(builder) {
 
     const level = schema.name;
     // console.log(schema);
-    console.log(`Level loaded: %c${data.length} ${level}`, "color: red; text-transform: uppercase;");
+    console.log("Level loaded: %c" + data.length + " " + level, "color: red; text-transform: uppercase;");
 
     if (schema.adapterName !== "base" || data.length === 0) return;
 
     console.table(data);
     const firstItem = data[0];
-    const nextParentId = firstItem?.[`${level}_id`];
+    const nextParentId = firstItem ? firstItem[level + "_id"] : undefined;
     if (schema.next && nextParentId) await schema.next.load(nextParentId);
   });
 
   builder.onLevelChanged((schema, data) => {
-    console.log(`Level changed: %c${schema.name}`, "color: red; text-transform: uppercase;");
+    console.log("Level changed: %c" + schema.name, "color: red; text-transform: uppercase;");
     console.log("%cSelected:", "color: rgb(114, 93, 238);", data);
     console.log("%cDetail:", "color: rgb(114, 93, 238);", schema.getDetail());
   });
@@ -336,7 +336,7 @@ function createSemanticThemeInput() {
     const options = {
       type,
       title: level,
-      placeholder: `Pilih ${level}`,
+      placeholder: "Pilih " + level,
       config: {
         attributes: [
           { name: "data-level", value: level },
@@ -353,7 +353,7 @@ function createSemanticThemeInput() {
     ["propinsi", "kota", "kecamatan", "kelurahan", "kodepos"].map((level) => [
       level,
       createInputAdministrative(level === "kodepos" ? "text" : "select", level, level === "kodepos" ? "icon" : null),
-    ])
+    ]),
   );
 }
 
@@ -369,6 +369,6 @@ function createNativeThemeInput() {
       level === "kodepos"
         ? createNativeInputElement(level, false)
         : createNativeSelectElement(level, [], getAutocompleteVal(level)),
-    ])
+    ]),
   );
 }

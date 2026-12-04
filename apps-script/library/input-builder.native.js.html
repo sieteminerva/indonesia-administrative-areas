@@ -31,12 +31,7 @@ function createNativeInputGroupElement(inputs = [
 function createNativeSelectElement(level, options = [], autocompleteFn) {
   const field = document.createElement("div");
   field.classList.add("input-wrapper");
-  field.innerHTML = `
-      <label for="${level}">${level}</label>
-      <select id="${level}" name="${level}" autocomplete="${autocompleteFn}" data-level="${level}">
-        <option class="placeholder" value="">Pilih ${level}</option>
-      </select>
-    `;
+  field.innerHTML = '<label for="' + level + '">' + level + '</label><select id="' + level + '" name="' + level + '" autocomplete="' + autocompleteFn + '" data-level="' + level + '"><option class="placeholder" value="">Pilih ' + level + "</option></select>";
   if (options.length) {
     const select = field.querySelector("select");
     for (const option of options) {

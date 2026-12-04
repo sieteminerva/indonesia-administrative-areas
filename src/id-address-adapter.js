@@ -40,7 +40,7 @@ export function __setloadingState(el, level, state = "loading", placeholderEl = 
   } else if (state === "complete") {
     el.classList.remove("error");
     el.classList.remove("loading");
-    const text = level === "kodepos" ? "Isi kodepos tujuan" : `Pilih ${level}`;
+    const text = level === "kodepos" ? "Isi kodepos tujuan" : "Pilih " + level;
     setPlaceholderText(placeholderEl, text);
   } else {
     el.classList.remove("loading");

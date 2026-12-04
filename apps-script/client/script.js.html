@@ -1,11 +1,7 @@
 <script>
 /* empty css       */
-const DEPLOYMENT_ID = (
-  /** @type {any} */
-  import.meta.env.VITE_DEPLOYMENT_ID
-);
-console.log("DEPLOYMENT_ID:", DEPLOYMENT_ID);
-const API_URL = `https://script.google.com/macros/s/${DEPLOYMENT_ID}/exec`;
+const DEPLOYMENT_ID = "AKfycbxGMpMdv2dV2OdO0-01C1g1GSjaYfN76aPU_GkJ7-VZyxcbVILaNV-rxVl39TEHvEJO0Q";
+const API_URL = "https://script.google.com/macros/s/" + DEPLOYMENT_ID + "/exec";
 const SEMANTIC_CSS_ID = "semantic-ui-css";
 const SEMANTIC_JS_ID = "semantic-ui-js";
 const JQUERY_JS_ID = "jquery-script";
@@ -154,15 +150,15 @@ function registerDemoLogging(builder) {
   builder.onLevelLoaded(async (schema, data, complete) => {
     if (complete() !== "complete") return;
     const level = schema.name;
-    console.log(`Level loaded: %c${data.length} ${level}`, "color: red; text-transform: uppercase;");
+    console.log("Level loaded: %c" + data.length + " " + level, "color: red; text-transform: uppercase;");
     if (schema.adapterName !== "base" || data.length === 0) return;
     console.table(data);
     const firstItem = data[0];
-    const nextParentId = firstItem?.[`${level}_id`];
+    const nextParentId = firstItem ? firstItem[level + "_id"] : void 0;
     if (schema.next && nextParentId) await schema.next.load(nextParentId);
   });
   builder.onLevelChanged((schema, data) => {
-    console.log(`Level changed: %c${schema.name}`, "color: red; text-transform: uppercase;");
+    console.log("Level changed: %c" + schema.name, "color: red; text-transform: uppercase;");
     console.log("%cSelected:", "color: rgb(114, 93, 238);", data);
     console.log("%cDetail:", "color: rgb(114, 93, 238);", schema.getDetail());
   });
@@ -240,7 +236,7 @@ function createSemanticThemeInput() {
     const options = {
       type,
       title: level,
-      placeholder: `Pilih ${level}`,
+      placeholder: "Pilih " + level,
       config: {
         attributes: [
           { name: "data-level", value: level },

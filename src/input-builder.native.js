@@ -16,7 +16,7 @@ export function createNativeInputGroupElement(
     { name: "", readonly: false },
     { name: "", readonly: false },
   ],
-  display = "inline"
+  display = "inline",
 ) {
   const templates = [];
   const field = document.createElement("div");
@@ -26,8 +26,8 @@ export function createNativeInputGroupElement(
     const fieldTemplate = `
       <label for="${input.name}">${input.name}</label>
       <input type="text" id="${input.name}" name="${input.name}" placeholder="Isi ${input.name} tujuan" ${
-      input.readonly ? "readonly" : ""
-    }>
+        input.readonly ? "readonly" : ""
+      }>
       <span class="spinner"></span>`;
 
     templates.push(fieldTemplate);
@@ -41,12 +41,22 @@ export function createNativeInputGroupElement(
 export function createNativeSelectElement(level, options = [], autocompleteFn) {
   const field = document.createElement("div");
   field.classList.add("input-wrapper");
-  field.innerHTML = `
-      <label for="${level}">${level}</label>
-      <select id="${level}" name="${level}" autocomplete="${autocompleteFn}" data-level="${level}">
-        <option class="placeholder" value="">Pilih ${level}</option>
-      </select>
-    `;
+  field.innerHTML =
+    '<label for="' +
+    level +
+    '">' +
+    level +
+    '</label><select id="' +
+    level +
+    '" name="' +
+    level +
+    '" autocomplete="' +
+    autocompleteFn +
+    '" data-level="' +
+    level +
+    '"><option class="placeholder" value="">Pilih ' +
+    level +
+    "</option></select>";
   if (options.length) {
     const select = field.querySelector("select");
     for (const option of options) {

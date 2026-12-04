@@ -945,8 +945,8 @@ class IdAddressBuilder {
         if (!this._skipChangeListener) {
           this._setDetail(data);
         }
-        if (data?.[`${level}_id`] && el.__isDropdown) {
-          adapter.setSelectedOption?.(el, data[`${level}_id`]);
+        if (data && data[level + "_id"] && el.__isDropdown) {
+          adapter.setSelectedOption?.(el, data[level + "_id"]);
         }
       } catch (err) {
         console.error("onLevelChanged handler failed:", err);

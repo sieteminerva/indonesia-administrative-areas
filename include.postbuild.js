@@ -50,7 +50,7 @@ function getSelectedEntries(config) {
       const extension = src.endsWith(".css") ? ".css" : ".js";
 
       return `${parse(dist).name}/${parse(src).name}${extension}`;
-    })
+    }),
   );
 }
 
@@ -69,8 +69,10 @@ function createIncludeFile(groups) {
    * @return {string}
    */
   function include(filename) {
-    // const normalized = String(filename).replace(/\.html$/, ""); // if we want to allow omitting the .html extension in calls to include()
-    return HtmlService.createHtmlOutputFromFile(String(filename)).getContent();
+    let normalized = String(filename).replace(/\\.html$/, "");
+    if (normalized === "style.css") normalized = "client/styles.css";
+    if (normalized === "script.js") normalized = "client/script.js";
+    return HtmlService.createHtmlOutputFromFile(normalized).getContent();
   }
 
   /**

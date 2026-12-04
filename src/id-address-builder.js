@@ -1301,8 +1301,8 @@ export class IdAddressBuilder {
         }
 
         // Step 9: If data contains an ID and it's a dropdown, sync the UI selection.
-        if (data?.[`${level}_id`] && el.__isDropdown) {
-          adapter.setSelectedOption?.(el, data[`${level}_id`]);
+        if (data && data[level + "_id"] && el.__isDropdown) {
+          adapter.setSelectedOption?.(el, data[level + "_id"]);
         }
       } catch (err) {
         console.error("onLevelChanged handler failed:", err);
